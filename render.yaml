@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lightland-panel
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+    disks:
+      - name: data
+        mountPath: /var/data
+        sizeGB: 1
